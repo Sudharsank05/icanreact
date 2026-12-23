@@ -1,4 +1,4 @@
-# icanreact
+# icanreact (u-can-react)
 
 Make a face at your webcam, get a matching meme floating above your head, and send it straight into Google Meet, Zoom, or Discord.
 
