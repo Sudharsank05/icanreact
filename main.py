@@ -72,7 +72,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-vcam", action="store_true")
     parser.add_argument("--calibrate", action="store_true")
-    parser.add_argument("--camera", type=int, default=0)
+    parser.add_argument("--camera", type=int, default=1)
     parser.add_argument("--assets", default="assets")
     parser.add_argument("--baseline", default="baseline.json")
     args = parser.parse_args()
@@ -80,6 +80,7 @@ def main():
     cap = cv2.VideoCapture(args.camera)
     if not cap.isOpened():
         raise RuntimeError(f"Could not open camera {args.camera}")
+    print(f"Using input camera index: {args.camera}")
 
     store = AssetStore(args.assets)
     tracker = Tracker()
@@ -114,6 +115,11 @@ def main():
         while True:
             ret, frame = cap.read()
             if not ret:
+                print(
+                    f"[error] Camera {args.camera} stopped sending frames. "
+                    "If that index is OBS Virtual Camera, run with --camera 1 "
+                    "(or --no-vcam)."
+                )
                 break
 
             frame = cv2.flip(frame, 1)
